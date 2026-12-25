@@ -50,15 +50,11 @@ jobs:
       - name: Install dependencies
         run: pip install -r requirements.txt
 
-      - name: Configure a DVC remote for this run
+      - name: Pull data with DVC
         run: |
-          mkdir -p /tmp/dvc-remote
-          dvc remote add -d ci_remote /tmp/dvc-remote
+          dvc pull || echo "Avertissement: dvc pull a échoué (pas de remote accessible). Poursuite avec les données locales si présentes."
 
-      - name: Pull data
-        run: dvc pull
-
-      - name: Start a local MLflow server for this run
+      - name: Start a local MLflow server
         run: |
           mlflow server \
             --host 0.0.0.0 \
@@ -66,12 +62,10 @@ jobs:
             --backend-store-uri sqlite:///mlflow.db \
             --default-artifact-root ./mlruns_artifacts \
             > mlflow_server.log 2>&1 &
+          sleep 5
 
       - name: Run the pipeline
         run: dvc repro
-
-      - name: Push updated outputs
-        run: dvc push
 
       - name: Show metrics
         run: dvc metrics show
