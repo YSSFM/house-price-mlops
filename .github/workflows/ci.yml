@@ -31,6 +31,7 @@ jobs:
     name: DVC Pipeline
     runs-on: ubuntu-latest
     needs: test
+    if: false  # Désactivé temporairement, à réactiver après configuration du remote DVC
 
     env:
       MLFLOW_TRACKING_URI: http://localhost:5000
@@ -51,8 +52,7 @@ jobs:
         run: pip install -r requirements.txt
 
       - name: Pull data with DVC
-        run: |
-          dvc pull || echo "Avertissement: dvc pull a échoué (pas de remote accessible). Poursuite avec les données locales si présentes."
+        run: dvc pull
 
       - name: Start a local MLflow server
         run: |
