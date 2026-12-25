@@ -32,4 +32,4 @@ httpx        # Required by FastAPI's TestClient
 # ------- Utilities ---------
 pyyaml          # Reading params.yaml
 joblib          # Saving/loading sklearn objects
-python-dotenv   # Loading .env files
+python-dotenv   # Loading .env filespytest
